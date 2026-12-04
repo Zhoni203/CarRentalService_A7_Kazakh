@@ -1,0 +1,49 @@
+
+@startuml
+skinparam classAttributeIconSize 0
+interface Identifiable { +getId(): String }
+interface Rentable { +rent(startDate: LocalDate, dueDate: LocalDate): void; +returnVehicle(): void; +isAvailable(): boolean }
+abstract class Vehicle {
+  -id: String
+  -brand: String
+  -model: String
+  -year: int
+  -dailyRate: double
+  +getType(): String
+  +getTypeMultiplier(): double
+  +calculateBasePrice(days: int): double
+}
+abstract class MotorVehicle { -fuelType: String }
+class Car { -seats: int }
+class Truck { -loadCapacityTons: double }
+class Motorcycle { -engineCc: int }
+class Customer { -id: String; -name: String; -phone: String }
+class Rental { -id: String; -vehicleId: String; -customerId: String; -startDate: LocalDate; -dueDate: LocalDate; -returnDate: LocalDate; -totalPrice: double }
+class Repository~T~ { -items: Map; +add(item: T); +findById(id): Optional~T~; +findAll(): List~T~ }
+interface PricingStrategy { +calculatePrice(vehicle, days): double }
+class StandardPricingStrategy
+class VehicleFactory
+class DataStore
+class RentalService
+class Main
+class RentalException
+class VehicleNotAvailableException
+Vehicle ..|> Identifiable\nVehicle ..|> Rentable
+Vehicle <|-- MotorVehicle
+MotorVehicle <|-- Car
+MotorVehicle <|-- Truck
+MotorVehicle <|-- Motorcycle
+Customer ..|> Identifiable
+Rental ..|> Identifiable
+Vehicle ..|> Rentable
+StandardPricingStrategy ..|> PricingStrategy
+VehicleFactory ..> Vehicle
+RentalService --> Repository
+RentalService --> PricingStrategy
+RentalService --> Rental
+RentalService --> Vehicle
+RentalService --> Customer
+DataStore ..> Repository
+Main ..> RentalService
+RentalException <|-- VehicleNotAvailableException
+@enduml

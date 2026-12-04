@@ -1,0 +1,18 @@
+
+digraph G {
+  rankdir=TB; graph [fontname="Arial", bgcolor="white"]; node [shape=record, fontname="Arial", fontsize=10];
+  Vehicle [label="{Vehicle (abstract)|id, brand, model, year, dailyRate|getType(), getTypeMultiplier(), calculateBasePrice()}"];
+  MotorVehicle [label="{MotorVehicle (abstract)|fuelType}"];
+  Car [label="{Car|seats}"]; Truck [label="{Truck|loadCapacityTons}"]; Motorcycle [label="{Motorcycle|engineCc}"];
+  Customer [label="{Customer|id, name, phone}"]; Rental [label="{Rental|id, vehicleId, customerId, dates, totalPrice}"];
+  Repository [label="{Repository<T>|Map<String,T>|add(), findById(), findAll()}"];
+  RentalService [label="{RentalService|rent(), returnVehicle(), reports()}"];
+  PricingStrategy [label="{PricingStrategy (interface)|calculatePrice()}"];
+  Standard [label="{StandardPricingStrategy}"]; Factory [label="{VehicleFactory|create()}"];
+  DataStore [label="{DataStore|load(), save()}"]; Main [label="{Main|main()}"];
+  MotorVehicle -> Vehicle [arrowhead=empty]; Car -> MotorVehicle [arrowhead=empty]; Truck -> MotorVehicle [arrowhead=empty]; Motorcycle -> MotorVehicle [arrowhead=empty];
+  Standard -> PricingStrategy [style=dashed, arrowhead=empty];
+  RentalService -> Repository [style=dashed, arrowhead=vee]; RentalService -> PricingStrategy [style=dashed, arrowhead=vee];
+  RentalService -> Vehicle [style=dashed, arrowhead=vee]; RentalService -> Customer [style=dashed, arrowhead=vee]; RentalService -> Rental [style=dashed, arrowhead=vee];
+  Factory -> Vehicle [style=dashed, arrowhead=vee]; DataStore -> Repository [style=dashed, arrowhead=vee]; Main -> RentalService [style=dashed, arrowhead=vee];
+}
